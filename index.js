@@ -166,3 +166,22 @@ document.querySelectorAll('.play-btn').forEach(btn => {
     alert('Replace this placeholder with your embedded video (YouTube iframe or <video> tag).');
   });
 });
+
+// ---------- Gallery: continuous slide on mobile (like the marquee strip) ----------
+// Wraps the photos in a track and appends a hidden copy so the loop is seamless.
+// CSS only animates it on phones; on desktop the copy stays hidden.
+(() => {
+  const gallery = document.getElementById('gallery');
+  if (!gallery) return;
+  const track = document.createElement('div');
+  track.className = 'gallery-track';
+  while (gallery.firstChild) track.appendChild(gallery.firstChild);
+  [...track.querySelectorAll('.gcard')].forEach(card => {
+    const copy = card.cloneNode(true);
+    copy.classList.add('gcard-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('img').forEach(img => { img.alt = ''; });
+    track.appendChild(copy);
+  });
+  gallery.appendChild(track);
+})();

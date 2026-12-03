@@ -453,3 +453,88 @@ h1 em,h2 em{font-style:italic;color:var(--teal)}
     stroke-dashoffset: 0;
   }
 }
+/* ============================================================
+   Sticky bottom bar (all screens)
+   ============================================================ */
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:14px;min-height:62px;padding:8px 16px;background:rgba(11,43,44,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line-dark);color:#d8eeeb;font-size:14px}
+.sticky-bar b{color:var(--gold);font-variant-numeric:tabular-nums}
+.sticky-bar .header-phone{color:#fff;font-weight:600}
+.sticky-bar .btn{padding:10px 20px;font-size:14px}
+
+/* ============================================================
+   Mobile tuning
+   ============================================================ */
+@media(max-width:920px){.sticky-bar .header-phone{display:none}}
+
+@media(max-width:600px){
+  .container{width:auto;margin:0 16px}
+  .section,.selfcheck,.surgeon,.videos{padding:56px 0}
+  .final-cta{padding:60px 0}
+  .hero{padding:40px 0 44px}
+  .footer{padding:44px 0 24px}
+  .section-head{margin-bottom:32px}
+
+  .topbar{font-size:11px;padding:6px 12px}
+  .header-in{padding:8px 0;gap:12px}
+  .brand{padding:6px 10px;border-radius:14px}
+  .brand img{max-height:36px;border-radius:10px}
+  .header .btn{padding:10px 18px;font-size:14px}
+
+  .hero h1{font-size:32px}
+  .btn{max-width:100%;white-space:normal;text-align:center}
+  .hero .btn{width:100%}
+
+  .stats-grid>div:last-child:nth-child(odd){grid-column:1/-1}
+
+  .cond-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .cond-card{padding:16px 14px}
+  .cond-card h3{font-size:15px}
+  .cond-card p{font-size:13px}
+
+  /* Thumb-friendly form fields; 16px stops iOS zooming in on focus */
+  input,select,textarea{font-size:16px}
+
+  .sticky-bar{justify-content:space-between;gap:10px;font-size:12.5px;padding:8px 16px}
+  .sticky-bar span{flex:1;line-height:1.3}
+  .sticky-bar .btn{padding:10px 16px;font-size:13px;white-space:nowrap}
+}
+
+@media(max-width:380px){
+  .cond-grid{grid-template-columns:1fr}
+  .hero h1{font-size:29px}
+}
+
+/* Header "Call Us" button */
+.header-right{gap:10px}
+.header .btn-call{color:#fff;border-color:rgba(255,255,255,.55)}
+.header .btn-call:hover{border-color:var(--aqua);color:var(--aqua)}
+@media(max-width:600px){
+  .header-right{gap:8px}
+  .header .btn{padding:9px 14px;font-size:13px}
+}
+@media(max-width:400px){
+  .header .btn-call span{display:none}          /* icon only on small phones */
+  .header .btn-call{padding:9px 11px}
+}
+
+/* ============ Gallery ============
+   Desktop: photos centred in a row (hidden copies not shown).
+   Phones: photos slide continuously right-to-left, like the marquee strip;
+   touching/hovering pauses it. */
+.gallery{justify-content:flex-start}
+.gallery-track{display:flex;gap:16px;margin:0 auto}
+.gcard-copy{display:none}
+@media(max-width:600px){
+  .gallery{overflow:hidden;padding:6px 0 16px}
+  .gallery-track{gap:12px;margin:0;width:max-content;animation:gallery-slide 18s linear infinite}
+  .gallery:hover .gallery-track,.gallery:active .gallery-track{animation-play-state:paused}
+  .gcard-copy{display:block}
+  .gcard{width:62vw;max-width:260px}
+}
+/* -50% minus half the gap lands exactly on the first copy */
+@keyframes gallery-slide{to{transform:translateX(calc(-50% - 6px))}}
+@media(prefers-reduced-motion:reduce){
+  .gallery-track{animation:none}
+  .gallery{overflow-x:auto}
+  .gcard-copy{display:none}
+}
